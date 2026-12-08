@@ -30,20 +30,39 @@ terminals like Kitty.
 
 ## Installation
 
-Nvaph is a plain directory of Lua files. Put it somewhere on your
-`runtimepath` and it loads itself. There is nothing to build and no `setup()`
-call to make.
+Nvaph is a normal Neovim plugin (a `plugin/` and a `lua/` directory). There is
+nothing to build, and no `setup()` call is required. It loads itself.
 
-With a local checkout, add this early in your config before plugins load:
+lazy.nvim:
 
 ```lua
-vim.opt.runtimepath:prepend('/path/to/nvaph')
+{
+  'skoshic/nvaph',
+  -- optional: load only when you first run :GraphView
+  cmd = 'GraphView',
+}
 ```
 
-With lazy.nvim, point it at the directory:
+Built in pack/ (no plugin manager):
+
+```sh
+git clone https://github.com/skoshic/nvaph \
+  ~/.local/share/nvim/site/pack/nvaph/start/nvaph
+``
+Local checkout (for experimenting with Nvaph):
+
+```
+Put the checkout somewhere on your runtimepath, early in your config before
+plugins load:
+
+`vim.opt.runtimepath:prepend('/path/to/nvaph')`
+
+Or with lazy.nvim, point it at the directory:
 
 ```lua
 { dir = '/path/to/nvaph' }
+-- setup() is only needed if you want to change the defaults:
+require('nvaph').setup({})
 ```
 
 ## Usage
